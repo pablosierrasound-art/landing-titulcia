@@ -136,6 +136,20 @@ html[data-allegations-closed="true"] [data-allegations-only] {
   display: none !important;
 }
 
+/* Nota breve solo para móvil, sin tapar ni fijar la convocatoria. */
+.event-marquee-mobile-note { display:none; }
+@media (max-width:767px) {
+  html[data-event-active="true"] .event-marquee-mobile-note {
+    display:block;
+    padding:.45rem 1rem .55rem;
+    border-top:1px solid rgba(255,255,255,.35);
+    font-size:clamp(.65rem,2.7vw,.76rem);
+    font-weight:750;
+    line-height:1.35;
+    letter-spacing:.01em;
+    text-align:left;
+  }
+}
 /* Cinta editorial de convocatoria: ancho completo, animación sutil */
 .event-marquee{width:100%;background:#d83a28;color:#fff;overflow:hidden}
 .event-marquee-link{display:block;color:inherit;text-decoration:none;overflow:hidden}
