@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const axe = require('axe-core');
 
-const campaignDay = '2026-11-17T12:00:00Z';
+const campaignDay = '2026-12-10T12:00:00Z';
 
 async function openCampaign(page, time = campaignDay) {
   await page.clock.setFixedTime(new Date(time));
@@ -17,16 +17,16 @@ for (const [width, height] of [[320, 568], [390, 844], [767, 900], [768, 1024], 
     await openCampaign(page);
 
     const title = page.getByRole('heading', { level: 1 });
-    const event = page.getByRole('complementary', { name: /Asamblea del grupo de Ciempozuelos/ });
+    const event = page.getByRole('complementary', { name: /Marcha contra la incineradora de Titulcia/ });
     await expect(title).toBeInViewport();
     // En pantallas de poca altura, la convocatoria se alcanza desplazándose.
     await expect(event).toBeVisible();
     await expect(event).toHaveCount(1);
-    await expect(event).toContainText('18:00 h');
-    await expect(event).toContainText('Colegio Eloy Saavedra');
+    await expect(event).toContainText('11:00 H');
+    await expect(event).toContainText('Plaza Mayor de Titulcia');
     await expect(event.getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('href', /google\.com\/maps/);
 
-    for (const name of ['Hazte escuchar', 'Infórmate']) {
+    for (const name of ['Consulta el expediente', 'Infórmate']) {
       const action = page.getByRole('link', { name, exact: name === 'Infórmate' });
       await action.scrollIntoViewIfNeeded();
       await expect(action).toBeInViewport({ ratio: 0.99 });
@@ -99,14 +99,14 @@ test('la tarjeta del parque mueve el foco y las preguntas se expanden', async ({
 });
 
 test('las fechas se aplican a medianoche de Madrid', async ({ page }) => {
-  const event = page.getByRole('complementary', { name: /Asamblea del grupo de Ciempozuelos/ });
+  const event = page.getByRole('complementary', { name: /Marcha contra la incineradora de Titulcia/ });
   const sticker = page.locator('.hero-deadline-sticker');
 
-  await openCampaign(page, '2026-11-19T22:59:59Z');
+  await openCampaign(page, '2026-12-12T22:59:59Z');
   await expect(event).toBeVisible();
-  await openCampaign(page, '2026-11-19T23:00:00Z');
+  await openCampaign(page, '2026-12-12T23:00:00Z');
   await expect(event).toBeHidden();
-  await expect(sticker).toBeVisible();
+  await expect(sticker).toBeHidden();
 
   await openCampaign(page, '2026-11-25T22:59:59Z');
   await expect(sticker).toBeVisible();
@@ -158,7 +158,7 @@ test('la cinta se anima y se puede pausar con el foco', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await openCampaign(page);
-  const banner = page.getByRole('complementary', { name: /Asamblea del grupo de Ciempozuelos/ });
+  const banner = page.getByRole('complementary', { name: /Marcha contra la incineradora de Titulcia/ });
   const track = banner.locator('.event-marquee-track');
   await expect(banner).toHaveCSS('background-color', 'rgb(216, 58, 40)');
   await expect(page.locator('html')).toHaveCSS('--color-accent', '#d83c24');
