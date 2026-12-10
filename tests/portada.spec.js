@@ -100,18 +100,15 @@ test('la tarjeta del parque mueve el foco y las preguntas se expanden', async ({
 
 test('las fechas se aplican a medianoche de Madrid', async ({ page }) => {
   const event = page.getByRole('complementary', { name: /Marcha contra la incineradora de Titulcia/ });
-  const sticker = page.locator('.hero-deadline-sticker');
+  await expect(page.locator('.hero-deadline-sticker')).toHaveCount(0);
 
   await openCampaign(page, '2026-12-12T22:59:59Z');
   await expect(event).toBeVisible();
   await openCampaign(page, '2026-12-12T23:00:00Z');
   await expect(event).toBeHidden();
-  await expect(sticker).toBeHidden();
 
   await openCampaign(page, '2026-11-25T22:59:59Z');
-  await expect(sticker).toBeVisible();
   await openCampaign(page, '2026-11-25T23:00:00Z');
-  await expect(sticker).toBeHidden();
   await expect(page.locator('#guia-alegaciones')).toBeHidden();
   await expect(page.getByText('Plazo finalizado', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: /Consulta el expediente/ }).first()).toBeVisible();
