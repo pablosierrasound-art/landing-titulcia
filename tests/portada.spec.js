@@ -27,7 +27,7 @@ for (const [width, height] of [[320, 568], [390, 844], [767, 900], [768, 1024], 
     await expect(event.getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('href', /google\.com\/maps/);
 
     for (const name of ['Consulta el expediente', 'Infórmate']) {
-      const action = page.getByRole('link', { name, exact: name === 'Infórmate' });
+      const action = page.locator('.hero-main-actions').getByRole('link', { name, exact: name === 'Infórmate' });
       await action.scrollIntoViewIfNeeded();
       await expect(action).toBeInViewport({ ratio: 0.99 });
       await action.click({ trial: true });
@@ -205,7 +205,8 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     expect(boxes.bannerTop).toBeGreaterThanOrEqual(boxes.heroBottom - 2);
     expect(boxes.buttons[1].top).toBeGreaterThanOrEqual(boxes.buttons[0].bottom - 1);
     expect(Math.abs(boxes.buttons[1].left - boxes.buttons[0].left)).toBeLessThan(2);
-    expect(Math.abs(boxes.buttons[1].right - boxes.buttons[0].right)).toBeLessThan(2);
+    // Los botones se alinean a la izquierda, manteniendo su anchura natural.
+    expect(boxes.buttons[1].right).toBeLessThanOrEqual(viewport.width);
 
     // El banner se marcha por arriba al hacer scroll; nunca queda pegado a pantalla.
     await page.evaluate(() => {
